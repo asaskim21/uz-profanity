@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uz-profanity"
+dynamic = ["version"]
+description = "Profanity filter for Uzbek (Latin and Cyrillic), Russian and English text, with an aiogram filter"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "asaskim21" }]
+keywords = ["profanity", "swear words", "moderation", "uzbek", "russian", "telegram", "aiogram"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Natural Language :: Russian",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Communications :: Chat",
+    "Topic :: Text Processing :: Filters",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+aiogram = ["aiogram>=3.0,<4"]
+
+[project.urls]
+Homepage = "https://github.com/asaskim21/uz-profanity"
+Issues = "https://github.com/asaskim21/uz-profanity/issues"
+Changelog = "https://github.com/asaskim21/uz-profanity/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "aiogram>=3.0,<4"]
+
+[tool.hatch.version]
+path = "src/uz_profanity/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uz_profanity"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["uv.lock", ".github"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules --import-mode=importlib"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Cyrillic letters that look like Latin ones are the point here
+
+[tool.mypy]
+strict = true
+files = ["src"]
